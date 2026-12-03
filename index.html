@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff1f1">
+  <meta name="description" content="A little question for Anshika, with love.">
+  <title>A Little Question for Anshika 🧸</title>
+  <style>
+    :root { color-scheme: light; --rose:#df6682; --deep:#9f3d5c; --cream:#fffaf2; --ink:#553b42; }
+    * { box-sizing: border-box; }
+    html, body { margin:0; min-height:100%; }
+    body { min-height:100svh; overflow-x:hidden;overflow-y:auto; display:grid; place-items:center; padding:22px; font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif; color:var(--ink); background: radial-gradient(ellipse at 17% 20%,#ffe3e8 0,transparent 34%), radial-gradient(ellipse at 84% 78%,#f9dfcd 0,transparent 36%), linear-gradient(140deg,#fff8f2,#ffeef0 52%,#fff3e7); }
+    .glow { position:fixed; width:330px;height:330px;border-radius:50%;filter:blur(64px);opacity:.32;pointer-events:none;background:#ffc1d0;left:-150px;bottom:-160px; }
+    .hearts { position:fixed;inset:0;overflow:hidden;pointer-events:none; }
+    .heart { position:absolute;bottom:-60px;color:#e9879c;opacity:0;animation:float-up linear infinite; filter:drop-shadow(0 5px 8px #d76c8622); }
+    @keyframes float-up { 0%{transform:translateY(0) rotate(-12deg) scale(.7);opacity:0} 12%{opacity:.5} 85%{opacity:.35} 100%{transform:translateY(-115vh) rotate(22deg) scale(1.18);opacity:0} }
+    .card { position:relative;z-index:1;width:min(100%,510px);padding:32px 28px 26px;text-align:center;background:#fffdf8d9;border:1px solid #fff;border-radius:32px;box-shadow:0 26px 80px #a94c5c20, inset 0 1px 0 #ffffff;backdrop-filter:blur(14px); }
+    .eyebrow { margin:0 0 5px;font-size:.72rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#bd7883; }
+    h1 { margin:0;color:var(--deep);font-family: Georgia, "Times New Roman", serif;font-size:clamp(2.1rem,8vw,3.15rem);font-weight:700;letter-spacing:-.045em; }
+    .subtitle { margin:8px 0 0;color:#82676a;font-size:clamp(.95rem,3.5vw,1.05rem); }
+    .bear-wrap { margin:12px auto 2px;width:196px;height:174px;display:grid;place-items:center;position:relative; }
+    .bear-wrap:before { content:"";position:absolute;width:145px;height:126px;bottom:2px;background:#ffe9df;border-radius:50%; }
+    .bear { position:relative;width:165px;height:165px;animation:bob 3s ease-in-out infinite;filter:drop-shadow(0 8px 3px #82533314); }
+    @keyframes bob { 0%,100%{transform:translateY(2px) rotate(-2deg)} 50%{transform:translateY(-7px) rotate(2deg)} }
+    .question { margin:0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.45rem,5vw,1.8rem);color:#693d4b; }
+    .hint { margin:8px 0 0;color:#87565f;font-size:.9rem;font-weight:600;min-height:1.35em; }
+    .button-stage { position:relative;margin:20px auto 0;width:min(100%,330px);height:150px;display:flex;align-items:center;justify-content:center;gap:18px; }
+    button { border:0;border-radius:999px;padding:13px 25px;font:700 1rem inherit;font-size:1rem;cursor:pointer;touch-action:manipulation;box-shadow:0 8px 18px #a94c5c20;transition:transform .18s,box-shadow .18s;white-space:nowrap; }
+    button:hover { transform:translateY(-2px);box-shadow:0 11px 22px #a94c5c2b; }
+    button:focus-visible { outline:3px solid #784359;outline-offset:4px; }
+    #yes { position:relative;z-index:2;background:linear-gradient(135deg,#e87691,#cf5275);color:white; }
+    #no { position:absolute;left:4px;top:4px;transform:none;background:#fff;color:#783e50;border:2px solid #e4a0b0;z-index:3; }
+    #no:hover { transform:translateY(-2px); }
+    .footer { margin:16px 0 0;color:#c29b96;font-size:.75rem;letter-spacing:.04em; }
+    .success { display:none;position:absolute;inset:0;z-index:5;border-radius:32px;background:linear-gradient(145deg,#fff9f4f5,#ffedf1f5);place-items:center;padding:28px; }
+    .success.show { display:grid;animation:fade-in .45s ease both; }
+    @keyframes fade-in { from{opacity:0;transform:scale(.96)} to{opacity:1;transform:scale(1)} }
+    .success-inner { position:relative;z-index:2; }
+    .success .big-heart { font-size:4.8rem;line-height:1;animation:heartbeat .8s ease-in-out infinite alternate;filter:drop-shadow(0 9px 12px #e4748b55); }
+    @keyframes heartbeat { to{transform:scale(1.16)} }
+    .success h2 { margin:16px 0 8px;color:var(--deep);font:700 clamp(1.8rem,7vw,2.5rem) Georgia,serif; }
+    .success p { margin:0;color:#82676a;font-size:1rem;line-height:1.6; }
+    .confetti { position:fixed;z-index:8;top:-30px;pointer-events:none;animation:fall 2.5s ease-in forwards; }
+    @keyframes fall { to{transform:translate(var(--drift),110vh) rotate(620deg);opacity:0} }
+    @media(max-width:420px) { body{padding:14px}.card{padding:26px 19px 22px;border-radius:27px}.bear-wrap{height:158px}.bear{width:150px;height:150px}.button-stage{width:100%;gap:12px}button{padding:12px 21px}.success{border-radius:27px} }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important} }
+  </style>
+</head>
+<body>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="hearts" id="hearts" aria-hidden="true"></div>
+  <main class="card">
+    <p class="eyebrow">A tiny question, just for you</p>
+    <h1>Hey Anshika! <span aria-hidden="true">❤️</span></h1>
+    <p class="subtitle">Someone has a very important question for you...</p>
+    <div class="bear-wrap" aria-label="A cute teddy bear">
+      <svg class="bear" viewBox="0 0 200 200" role="img" aria-label="Cute honey-brown teddy bear holding a heart">
+        <ellipse cx="100" cy="177" rx="57" ry="13" fill="#d8ae95" opacity=".24"/>
+        <circle cx="48" cy="48" r="24" fill="#a96e4c"/><circle cx="48" cy="48" r="13" fill="#e8bba0"/>
+        <circle cx="152" cy="48" r="24" fill="#a96e4c"/><circle cx="152" cy="48" r="13" fill="#e8bba0"/>
+        <ellipse cx="100" cy="142" rx="54" ry="49" fill="#b77b55"/><ellipse cx="100" cy="148" rx="30" ry="27" fill="#f2d6bc"/>
+        <ellipse cx="62" cy="121" rx="19" ry="29" transform="rotate(30 62 121)" fill="#a96e4c"/>
+        <ellipse cx="138" cy="121" rx="19" ry="29" transform="rotate(-30 138 121)" fill="#a96e4c"/>
+        <ellipse cx="72" cy="177" rx="25" ry="16" fill="#a96e4c"/><ellipse cx="128" cy="177" rx="25" ry="16" fill="#a96e4c"/>
+        <circle cx="100" cy="79" r="53" fill="#b77b55"/>
+        <ellipse cx="100" cy="99" rx="29" ry="22" fill="#f2d6bc"/>
+        <ellipse cx="82" cy="78" rx="5" ry="7" fill="#4d3432"/><ellipse cx="118" cy="78" rx="5" ry="7" fill="#4d3432"/>
+        <circle cx="80" cy="75" r="1.6" fill="white"/><circle cx="116" cy="75" r="1.6" fill="white"/>
+        <ellipse cx="100" cy="92" rx="7" ry="5" fill="#563b37"/><path d="M100 97q-6 9-13 2M100 97q6 9 13 2" fill="none" stroke="#765047" stroke-width="2.5" stroke-linecap="round"/>
+        <ellipse cx="70" cy="96" rx="8" ry="4" fill="#e99491" opacity=".58"/><ellipse cx="130" cy="96" rx="8" ry="4" fill="#e99491" opacity=".58"/>
+        <path d="M100 111c-7-9-21 1 0 17 21-16 7-26 0-17z" fill="#e76582"/>
+        <path d="M62 43q10-11 20-5M135 38q10-4 17 5" fill="none" stroke="#d69a78" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+      </svg>
+    </div>
+    <p class="question">Do you love me?</p>
+    <p class="hint" id="hint">Choose wisely… the teddy is watching 🧸</p>
+    <div class="button-stage" id="stage">
+      <button id="yes" type="button">Yes, I do! ❤️</button>
+      <button id="no" type="button" aria-label="No, I don't">No 🙈</button>
+    </div>
+    <p class="footer">made with a little extra love ✨</p>
+    <section class="success" id="success" aria-live="polite" aria-hidden="true">
+      <div class="success-inner"><div class="big-heart" aria-hidden="true">❤️</div><h2>I knew it!</h2><p>I love you too, Anshika! ❤️</p><p style="margin-top:12px">You just made my whole day. 🧸</p></div>
+    </section>
+  </main>
+  <script>
+    const hearts = document.querySelector('#hearts');
+    for (let i=0;i<17;i++) {
+      const h=document.createElement('span'); h.className='heart'; h.textContent=['♡','♥','❤'][i%3];
+      h.style.left=(Math.random()*100)+'%'; h.style.fontSize=(14+Math.random()*22)+'px';
+      h.style.animationDuration=(11+Math.random()*13)+'s'; h.style.animationDelay=(-Math.random()*22)+'s'; hearts.append(h);
+    }
+    const no=document.querySelector('#no'), yes=document.querySelector('#yes'), stage=document.querySelector('#stage');
+    let moves=0;
+    function placeNo(announce=false) {
+      const box=stage.getBoundingClientRect(), yesBox=yes.getBoundingClientRect(), noW=no.offsetWidth, noH=no.offsetHeight;
+      const pad=5, maxX=Math.max(pad,box.width-noW-pad), maxY=Math.max(pad,box.height-noH-pad);
+      const current={x:no.offsetLeft,y:no.offsetTop};
+      const xs=[pad,Math.round((pad+maxX)/2),maxX], ys=[pad,maxY];
+      const safe=[];
+      for(const y of ys) for(const x of xs) {
+        const rect={left:box.left+x,right:box.left+x+noW,top:box.top+y,bottom:box.top+y+noH};
+        const overlaps=!(rect.right<=yesBox.left-8||rect.left>=yesBox.right+8||rect.bottom<=yesBox.top-7||rect.top>=yesBox.bottom+7);
+        if(!overlaps && !safe.some(p=>p.x===x&&p.y===y)) safe.push({x,y});
+      }
+      if(!safe.length) return;
+      const distant=safe.filter(p=>Math.hypot(p.x-current.x,p.y-current.y)>35);
+      const options=distant.length?distant:safe;
+      const farthest=Math.max(...options.map(p=>Math.hypot(p.x-current.x,p.y-current.y)));
+      const candidates=options.filter(p=>Math.hypot(p.x-current.x,p.y-current.y)>=Math.max(18,farthest*.55));
+      const spot=candidates[Math.floor(Math.random()*candidates.length)]||options[0];
+      no.style.left=spot.x+'px'; no.style.top=spot.y+'px'; no.style.transform='none';
+      if(announce) {
+        moves++;
+        document.querySelector('#hint').textContent=['Hehe, almost! Try again 🙈','That was close! Catch me! 🏃‍♀️','The teddy says… catch me! 🧸','Still running! 💕'][Math.min(moves-1,3)];
+      }
+    }
+    placeNo();
+    no.addEventListener('click',()=>placeNo(true));
+    window.addEventListener('resize',()=>placeNo());
+    yes.addEventListener('click',()=>{
+      const success=document.querySelector('#success'); success.classList.add('show'); success.setAttribute('aria-hidden','false');
+      yes.disabled=true; no.disabled=true;
+      const symbols=['❤️','💕','💗','💖','✨','💝'];
+      for(let i=0;i<34;i++) { const p=document.createElement('span'); p.className='confetti'; p.textContent=symbols[Math.floor(Math.random()*symbols.length)]; p.style.left=Math.random()*100+'vw'; p.style.fontSize=(16+Math.random()*24)+'px'; p.style.setProperty('--drift',(Math.random()*220-110)+'px'); p.style.animationDelay=Math.random()*.8+'s'; document.body.append(p); setTimeout(()=>p.remove(),3500); }
+    });
+  </script>
+</body>
+</html>
